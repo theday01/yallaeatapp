@@ -45,10 +45,10 @@
     setHref("heroPartnerDl", dl.partnerApkUrl || "#download");
     setHref("cardCustomerDl", dl.customerDriverApkUrl || waUrl);
     setHref("cardPartnerDl", dl.partnerApkUrl || waUrl);
-    setHref("releasesPageBtn", dl.githubReleasesPageUrl || contact.githubRepoUrl || "#");
     setHref("whatsappSupportBtn", waUrl);
     setHref("footerWhatsapp", waUrl);
-    setHref("footerGithub", contact.githubRepoUrl || "#");
+    const footerTel = document.getElementById("footerWhatsapp");
+    if (footerTel && contact.whatsappDisplay) footerTel.textContent = contact.whatsappDisplay;
 
     const cMeta = document.getElementById("cardCustomerMeta");
     if (cMeta) cMeta.textContent = `${ver} • ${dl.customerDriverSize || "Android 8.0+"}`;
@@ -132,25 +132,48 @@
       .join("");
   }
 
+  const SHOT_GROUPS = ["customer", "ramadan", "driver", "partner"];
+
   function renderScreenshots() {
     const host = document.getElementById("screensGrid");
     if (!host) return;
-    const all = t().screens || [];
-    host.classList.toggle("is-filtered", currentShotFilter !== "all");
-    host.innerHTML = all
-      .map((s, idx) => {
-        if (currentShotFilter !== "all" && s.role !== currentShotFilter) return "";
+    const dict = t();
+    const all = dict.screens || [];
+    const roles = currentShotFilter === "all" ? SHOT_GROUPS : [currentShotFilter];
+
+    host.innerHTML = roles
+      .map((role) => {
+        const items = all
+          .map((s, idx) => ({ ...s, idx }))
+          .filter((s) => s.role === role);
+        if (!items.length) return "";
+        const filterKey = "filter" + role.charAt(0).toUpperCase() + role.slice(1);
+        const label = String(dict[filterKey] || role).replace(/\s*\(\d+\)\s*$/, "");
         return `
-        <article class="screen-card" data-screen-idx="${idx}" tabindex="0" role="button" aria-label="${escapeHtml(s.title)}">
-          <div class="screen-frame">
-            <img src="assets/screens/${s.file}" alt="${escapeHtml(s.title)}" loading="lazy" />
-            <span class="screen-zoom" aria-hidden="true">⤢</span>
+        <section class="shot-group">
+          <div class="shot-group-head">
+            <h3>${escapeHtml(label)}</h3>
+            <span class="shot-group-count" dir="ltr">${items.length}</span>
           </div>
-          <div class="screen-meta">
-            <span class="screen-role-badge">${escapeHtml(s.badge)}</span>
-            <h3>${escapeHtml(s.title)}</h3>
+          <div class="shots-row" data-count="${items.length}">
+            ${items
+              .map(
+                (s) => `
+            <article class="screen-card" data-screen-idx="${s.idx}" tabindex="0" role="button" aria-label="${escapeHtml(s.title)}">
+              <div class="screen-frame">
+                <span class="screen-notch" aria-hidden="true"></span>
+                <img src="assets/screens/${s.file}" alt="${escapeHtml(s.title)}" loading="lazy" />
+                <span class="screen-zoom" aria-hidden="true">⤢</span>
+              </div>
+              <div class="screen-meta">
+                <span class="screen-role-badge">${escapeHtml(s.badge)}</span>
+                <h3>${escapeHtml(s.title)}</h3>
+              </div>
+            </article>`
+              )
+              .join("")}
           </div>
-        </article>`;
+        </section>`;
       })
       .join("");
 

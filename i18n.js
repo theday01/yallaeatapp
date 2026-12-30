@@ -129,8 +129,7 @@ window.YALLA_I18N = {
     dlBtnPartner: "تحميل APK — المطاعم الشريكة",
     dlHelpTitle: "هل تحتاج مساعدة في التثبيت أو رابط مباشر؟",
     dlHelpSub: "فريق الدعم متاح بسرعة عبر واتساب لتأكيد التحويلات وإرسال أحدث نسخة APK.",
-    dlReleasesBtn: "صفحة البناء / GitHub",
-    dlWhatsappBtn: "واتساب الدعم: +212 623 422 858",
+    dlWhatsappBtn: "واتساب الدعم: <bdi dir=\"ltr\">+212 623 422 858</bdi>",
 
     faqTag: "إجابات واضحة ومباشرة",
     faqTitle: "الأسئلة الشائعة حسب نوع الحساب",
@@ -142,6 +141,7 @@ window.YALLA_I18N = {
     footerDesc:
       "منصة مغربية لتوصيل الطعام — عدل وشفافية مع المطاعم والسائقين وتجربة شتوية ورمضانية دافئة للزبناء.",
     footerCopy: "© 2026 YALLA EAT — جميع الحقوق محفوظة",
+    footerDesignedBy: "تم تصميم التطبيق بواسطة",
     stickyText: "حمّل YALLA EAT الآن",
     stickyBtn: "تحميل APK",
 
@@ -369,8 +369,7 @@ window.YALLA_I18N = {
     dlBtnPartner: "تيليشارجي APK — المطاعم",
     dlHelpTitle: "بغيتي مساعدة ولا الليان ديال التحميل ديريكت؟",
     dlHelpSub: "تواصل معانا فواتساب باش نأكدّو التحويلات ولا نصيفطو ليك آخر APK.",
-    dlReleasesBtn: "صفحة GitHub",
-    dlWhatsappBtn: "واتساب الدعم: +212 623 422 858",
+    dlWhatsappBtn: "واتساب الدعم: <bdi dir=\"ltr\">+212 623 422 858</bdi>",
 
     faqTag: "أجوبة واضحة وصريحة",
     faqTitle: "الأسئلة اللي كتعاود بزاف حسب حسابك",
@@ -381,6 +380,7 @@ window.YALLA_I18N = {
 
     footerDesc: "منصة مغربية ديال توصيل الماكلة — عدل مع المطاعم والليفرور وتجربة زوينة للكليان.",
     footerCopy: "© 2026 YALLA EAT — جميع الحقوق محفوظة",
+    footerDesignedBy: "التطبيق صمّمو",
     stickyText: "تيليشارجي YALLA EAT دابا",
     stickyBtn: "تيليشارجي APK",
 
@@ -605,8 +605,7 @@ window.YALLA_I18N = {
     dlBtnPartner: "Télécharger APK — Partenaire",
     dlHelpTitle: "Besoin d'aide ou d'un lien APK direct ?",
     dlHelpSub: "Support WhatsApp rapide pour confirmer les virements et partager la dernière version.",
-    dlReleasesBtn: "Page GitHub / Build",
-    dlWhatsappBtn: "WhatsApp Support : +212 623 422 858",
+    dlWhatsappBtn: "WhatsApp Support : <bdi dir=\"ltr\">+212 623 422 858</bdi>",
 
     faqTag: "Réponses claires",
     faqTitle: "Questions fréquentes par profil",
@@ -617,6 +616,7 @@ window.YALLA_I18N = {
 
     footerDesc: "Plateforme marocaine de livraison — transparente pour les partenaires et chaleureuse pour les clients.",
     footerCopy: "© 2026 YALLA EAT — Tous droits réservés",
+    footerDesignedBy: "Application conçue par",
     stickyText: "Téléchargez YALLA EAT",
     stickyBtn: "APK",
 
