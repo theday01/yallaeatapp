@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YALLA EAT — منصة توصيل الطعام المغربية | التحميل والمميزات الكاملة</title>
+  <meta
+    name="description"
+    content="YALLA EAT: منصة مغربية متكاملة لتوصيل الطعام للزبائن والمطاعم وعاملي التوصيل. عمولة 15% فقط على الوجبات، توصيل كامل ≥ 15 د.م للسائق، أمان OTP، ركن رمضان الإسلامي، وأجواء شتوية دافئة."
+  />
+  <meta name="theme-color" content="#081c1b" />
+  <meta property="og:title" content="YALLA EAT — أشهى وجباتك تصلك ساخنة" />
+  <meta property="og:description" content="حمّل تطبيق الزبون والسائق أو تطبيق المطاعم الشريكة واكتشف كل مميزات YALLA EAT من الصفر إلى الأخير." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/screens/screen_01_home.png" />
+
+  <!-- Fonts: Cairo / Tajawal for warm Arabic & Darija + Plus Jakarta Sans for French & Latin numerals -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Falling Winter Snow Canvas -->
+  <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient Moroccan Zellige + Glow Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow glow-emerald"></div>
+    <div class="glow glow-gold"></div>
+    <div class="glow glow-orange"></div>
+    <div class="zellige-overlay"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="topHeader">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="YALLA EAT">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="11" fill="url(#brandGrad)" />
+            <path d="M18 8c2.6 0 4.8 2 4.8 4.6 0 3.7-4.8 8.4-4.8 8.4s-4.8-4.7-4.8-8.4C13.2 10 15.4 8 18 8z" fill="#fff" opacity=".95"/>
+            <circle cx="18" cy="12.7" r="1.9" fill="#FF6B2C"/>
+            <path d="M11 25h14M13.5 28h9" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FF7A38"/>
+                <stop offset="1" stop-color="#D94E1F"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>YALLA EAT</strong>
+          <small data-i18n="navTag">المغرب • شتاء دافئ</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#features" data-i18n="navFeatures">المميزات</a>
+        <a href="#screenshots" data-i18n="navScreens">لقطات التطبيق</a>
+        <a href="#calculator" data-i18n="navCalc">حاسبة الأرباح</a>
+        <a href="#ramadan" data-i18n="navRamadan">ركن رمضان</a>
+        <a href="#security" data-i18n="navSecurity">الأمان</a>
+        <a href="#faq" data-i18n="navFaq">الأسئلة الشائعة</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Snow Toggle -->
+        <button
+          type="button"
+          id="snowToggleBtn"
+          class="icon-pill is-active"
+          aria-pressed="true"
+          title="Winter Snow"
+          data-i18n-title="snowToggleTitle"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
+          </svg>
+          <span class="pill-label" data-i18n="snowOn">الثلج</span>
+        </button>
+
+        <!-- Language Switcher -->
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="ar" class="lang-btn is-active">عربي</button>
+          <button type="button" data-lang="darija" class="lang-btn">دارجة</button>
+          <button type="button" data-lang="fr" class="lang-btn">FR</button>
+        </div>
+
+        <a href="#download" class="btn btn-sm btn-primary nav-dl" data-i18n="navDownload">تحميل التطبيق</a>
+
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="hero">
+      <!-- Hanging Decorative Moroccan Lanterns (subtle warm accent) -->
+      <div class="hero-lanterns" aria-hidden="true">
+        <div class="lantern lantern-1">
+          <span class="lantern-string"></span>
+          <svg viewBox="0 0 40 72" fill="none">
+            <path d="M14 12h12l-2-6h-8l-2 6z" fill="#D4AF37"/>
+            <path d="M11 16l9-4 9 4 3 18-12 22L8 34l3-18z" fill="rgba(212,175,55,.16)" stroke="#E5C76B" stroke-width="1.6"/>
+            <ellipse cx="20" cy="31" rx="5" ry="9" fill="#FFB347" opacity=".82"/>
+            <path d="M16 56h8l-4 10-4-10z" fill="#D4AF37"/>
+          </svg>
+        </div>
+        <div class="lantern lantern-2">
+          <span class="lantern-string"></span>
+          <svg viewBox="0 0 36 64" fill="none">
+            <path d="M12 10h12l-2-5h-8l-2 5z" fill="#D4AF37"/>
+            <path d="M9 14l9-4 9 4 2 16-11 20L7 30l2-16z" fill="rgba(212,175,55,.14)" stroke="#E5C76B" stroke-width="1.5"/>
+            <ellipse cx="18" cy="27" rx="4.2" ry="7.5" fill="#FF9E44" opacity=".78"/>
+            <path d="M14 50h8l-4 9-4-9z" fill="#D4AF37"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span data-i18n="heroEyebrow">إصدار الشتاء الفاخر • v2.5.0</span>
+            <span class="eyebrow-sep">•</span>
+            <span class="eyebrow-gold" data-i18n="heroEyebrow2">جاهز لرمضان</span>
+          </div>
+
+          <h1 class="hero-title" data-i18n="heroTitle">
+            أشهى وجباتك تصلك <span class="text-warm">ساخنة</span> في ليالي الشتاء الباردة
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            منصة مغربية متكاملة لتوصيل الطعام تجمع <strong>الزبائن</strong>، <strong>أصحاب المطاعم</strong>، و<strong>عاملي التوصيل</strong> في منظومة واحدة عادلة وسريعة وآمنة. عمولة شفافة <strong>15%</strong> فقط على الوجبات، وأجرة التوصيل <strong>100%</strong> للسائق بحد أدنى <strong>15 د.م</strong>.
+          </p>
+
+          <div class="hero-cta-group">
+            <a id="heroCustomerDl" href="#download" class="btn btn-primary btn-lg">
+              <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>
+                <strong data-i18n="heroDlCustomer">تحميل تطبيق الزبون والسائق</strong>
+                <small id="heroCustomerMeta">APK • Android 8.0+</small>
+              </span>
+            </a>
+
+            <a id="heroPartnerDl" href="#download" class="btn btn-gold btn-lg">
+              <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+              <span>
+                <strong data-i18n="heroDlPartner">تحميل تطبيق المطاعم الشريكة</strong>
+                <small id="heroPartnerMeta" data-i18n="heroPartnerSub">أسبوع مجاني • 15% عمولة</small>
+              </span>
+            </a>
+          </div>
+
+          <div class="hero-trust">
+            <div class="trust-item">
+              <span class="trust-val">15%</span>
+              <span class="trust-lbl" data-i18n="trustComm">عمولة الوجبات فقط</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+              <span class="trust-val">100%</span>
+              <span class="trust-lbl" data-i18n="trustDriver">أجرة التوصيل للسائق</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+              <span class="trust-val">7 <span data-i18n="daysWord">أيام</span></span>
+              <span class="trust-lbl" data-i18n="trustTrial">مجانية للمطعم الجديد</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+              <span class="trust-val">OTP</span>
+              <span class="trust-lbl" data-i18n="trustOtp">تسليم محمي من التلاعب</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Showcase: 3 Real App Screens in Elegant Phone Frames -->
+        <div class="hero-visual">
+          <div class="phone-stage">
+            <div class="stage-ring" aria-hidden="true"></div>
+
+            <!-- Side Left Phone: Ramadan Hub -->
+            <figure class="phone-mock phone-left" data-open-screen="5">
+              <div class="phone-notch"></div>
+              <img src="assets/screens/screen_06_ramadan.png" alt="ركن رمضان الإسلامي والسبحة التفاعلية" loading="eager" />
+            </figure>
+
+            <!-- Center Main Phone: Home Screen -->
+            <figure class="phone-mock phone-center" data-open-screen="0">
+              <div class="phone-notch"></div>
+              <img src="assets/screens/screen_01_home.png" alt="الشاشة الرئيسية لتطبيق YALLA EAT في فصل الشتاء" loading="eager" />
+            </figure>
+
+            <!-- Side Right Phone: Live Tracking + OTP -->
+            <figure class="phone-mock phone-right" data-open-screen="6">
+              <div class="phone-notch"></div>
+              <img src="assets/screens/screen_07_tracking_otp.png" alt="تتبع الطلب الحي ورمز OTP السري" loading="eager" />
+            </figure>
+
+            <!-- Floating Badges -->
+            <div class="float-badge float-top">
+              <span class="fb-ico">❄️</span>
+              <div>
+                <strong data-i18n="fbWinterTitle">وضع الشتاء مفعّل</strong>
+                <small data-i18n="fbWinterSub">تساقط ثلج خفيف وأجواء دافئة</small>
+              </div>
+            </div>
+
+            <div class="float-badge float-bottom">
+              <span class="fb-ico fb-green">✓</span>
+              <div>
+                <strong data-i18n="fbOtpTitle">OTP: 2211</strong>
+                <small data-i18n="fbOtpSub">خزنة سرية ضد التلاعب</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wave Divider -->
+      <div class="hero-scroll-hint">
+        <a href="#rules" data-i18n="scrollExplore">اكتشف كل المميزات</a>
+        <span class="scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- ==================== KEY PLATFORM RULES STRIP ==================== -->
+    <section class="rules-strip" id="rules">
+      <div class="container">
+        <div class="rules-grid">
+          <article class="rule-card">
+            <span class="rule-num">15%</span>
+            <h3 data-i18n="rule1Title">أقل عمولة واضحة</h3>
+            <p data-i18n="rule1Desc">تُقتطع فقط من ثمن الوجبات بعد الخصم، ولا تمس رسوم التوصيل نهائياً.</p>
+          </article>
+          <article class="rule-card">
+            <span class="rule-num" data-i18n="rule2Num">≥ 15 د.م</span>
+            <h3 data-i18n="rule2Title">التوصيل 100% للسائق</h3>
+            <p data-i18n="rule2Desc">لا نخصم درهماً واحداً من أجرة عامل التوصيل في أي طلبية على المنصة.</p>
+          </article>
+          <article class="rule-card">
+            <span class="rule-num" data-i18n="rule3Num">100 د.م</span>
+            <h3 data-i18n="rule3Title">أقل مبلغ تعبئة</h3>
+            <p data-i18n="rule3Desc">تحويل بنكي مغربي عبر CIH Bank ورمز QR مع وصل إجباري وتأكيد سريع.</p>
+          </article>
+          <article class="rule-card">
+            <span class="rule-num" data-i18n="rule4Num">≤ 20 د.م</span>
+            <h3 data-i18n="rule4Title">تنبيه انخفاض الرصيد</h3>
+            <p data-i18n="rule4Desc">إشعار تلقائي للمطعم، وتوقف قبول الطلبات فقط إذا لم يكف الرصيد لعمولة الطلب.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== COMPLETE FEATURES (FROM SCRATCH TO THE END) ==================== -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="featTag">كل شيء من الصفر إلى الأخير</span>
+          <h2 class="section-title" data-i18n="featTitle">مميزات YALLA EAT الكاملة لكل طرف</h2>
+          <p class="section-desc" data-i18n="featDesc">
+            منظومة مبنية بـ Flutter وSupabase PostgreSQL مع حماية RLS صارمة، صُممت خصيصاً لسوق التوصيل المغربي بتفاصيل دقيقة لكل من الزبون، المطعم، السائق، والإدارة.
+          </p>
+        </div>
+
+        <!-- Role Tabs -->
+        <div class="role-tabs" role="tablist" aria-label="Feature Roles">
+          <button type="button" class="role-tab is-active" role="tab" aria-selected="true" data-role="customer" data-i18n="tabCustomer">
+            تطبيق الزبون
+          </button>
+          <button type="button" class="role-tab" role="tab" aria-selected="false" data-role="partner" data-i18n="tabPartner">
+            تطبيق المطاعم الشريكة
+          </button>
+          <button type="button" class="role-tab" role="tab" aria-selected="false" data-role="driver" data-i18n="tabDriver">
+            وضع عامل التوصيل
+          </button>
+          <button type="button" class="role-tab" role="tab" aria-selected="false" data-role="admin" data-i18n="tabAdmin">
+            لوحة الإدارة والأمان
+          </button>
+        </div>
+
+        <!-- Tab Panels -->
+        <div class="role-panels" id="rolePanels">
+          <!-- Populated dynamically with full localized feature cards from i18n.js -->
+        </div>
+
+        <!-- Complete Platform Feature Matrix (Everything at a Glance) -->
+        <div class="matrix-block">
+          <div class="matrix-head">
+            <h3 data-i18n="matrixTitle">ملخص تقني وتشغيلي شامل</h3>
+            <p data-i18n="matrixSub">كل الخصائص الأساسية والأمنية المدمجة في الإصدار الحالي v2.5.0</p>
+          </div>
+          <div class="matrix-grid" id="matrixGrid">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== REAL SCREENSHOTS GALLERY (ALL 10 FROM screnapp) ==================== -->
+    <section class="section section-alt" id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="shotsTag">صور حقيقية من داخل التطبيق</span>
+          <h2 class="section-title" data-i18n="shotsTitle">شاهد YALLA EAT قبل التحميل</h2>
+          <p class="section-desc" data-i18n="shotsDesc">
+            جميع لقطات الشاشة الـ 10 الحقيقية من مجلد screnapp بعد تفعيل البيانات والصور المغربية الواقعية. اضغط على أي شاشة لتكبيرها واستعراض التفاصيل.
+          </p>
+        </div>
+
+        <div class="shot-filters" role="group" aria-label="Screenshot filters">
+          <button type="button" class="filter-chip is-active" data-shot-filter="all" data-i18n="filterAll">الكل (10)</button>
+          <button type="button" class="filter-chip" data-shot-filter="customer" data-i18n="filterCustomer">الزبون (6)</button>
+          <button type="button" class="filter-chip" data-shot-filter="ramadan" data-i18n="filterRamadan">رمضان والشتاء (1)</button>
+          <button type="button" class="filter-chip" data-shot-filter="driver" data-i18n="filterDriver">عامل التوصيل (2)</button>
+          <button type="button" class="filter-chip" data-shot-filter="partner" data-i18n="filterPartner">المطعم الشريك (1)</button>
+        </div>
+
+        <div class="screens-grid" id="screensGrid">
+          <!-- Populated by app.js with all 10 real phone screenshots -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE COMMISSION & EARNINGS CALCULATOR ==================== -->
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="calc-card">
+          <div class="calc-copy">
+            <span class="section-tag" data-i18n="calcTag">شفافية مالية مطلقة</span>
+            <h2 class="section-title" data-i18n="calcTitle">حاسبة العمولة والأرباح المباشرة</h2>
+            <p class="section-desc" data-i18n="calcDesc">
+              جرّب أي ثمن وجبات وأجرة توصيل لترى فوراً كم يُقتطع من المطعم (15% على الوجبات فقط) وكم يأخذ عامل التوصيل (100% كاملة بدون أي نقصان).
+            </p>
+
+            <div class="calc-controls">
+              <div class="control-group">
+                <div class="control-top">
+                  <label for="subtotalRange" data-i18n="calcSubtotalLabel">ثمن الوجبات (بعد الخصم)</label>
+                  <output id="subtotalOut" for="subtotalRange">30 د.م</output>
+                </div>
+                <input type="range" id="subtotalRange" min="15" max="400" step="5" value="30" />
+                <div class="preset-row">
+                  <button type="button" class="preset-btn is-active" data-sub="30" data-fee="15">30 + 15</button>
+                  <button type="button" class="preset-btn" data-sub="65" data-fee="15">65 + 15</button>
+                  <button type="button" class="preset-btn" data-sub="120" data-fee="18">120 + 18</button>
+                  <button type="button" class="preset-btn" data-sub="240" data-fee="22">240 + 22</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-top">
+                  <label for="feeRange" data-i18n="calcFeeLabel">ثمن التوصيل (الحد الأدنى 15 د.م)</label>
+                  <output id="feeOut" for="feeRange">15 د.م</output>
+                </div>
+                <input type="range" id="feeRange" min="15" max="40" step="1" value="15" />
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-results">
+            <div class="calc-total-box">
+              <span data-i18n="calcCustomerPays">يدفع الزبون إجمالاً</span>
+              <strong id="resTotal">45.00 د.م</strong>
+            </div>
+
+            <div class="calc-breakdown">
+              <div class="cb-row cb-rest">
+                <div>
+                  <strong data-i18n="calcRestNet">صافي المطعم</strong>
+                  <small data-i18n="calcRestNote">بعد خصم 15% من ثمن الوجبات فقط</small>
+                </div>
+                <span id="resRestNet">25.50 د.م</span>
+              </div>
+
+              <div class="cb-row cb-comm">
+                <div>
+                  <strong data-i18n="calcPlatformComm">عمولة المنصة (15%)</strong>
+                  <small id="resCommFormula">30 × 15% = 4.50</small>
+                </div>
+                <span id="resComm">4.50 د.م</span>
+              </div>
+
+              <div class="cb-row cb-driver">
+                <div>
+                  <strong data-i18n="calcDriverGets">صافي عامل التوصيل (100%)</strong>
+                  <small data-i18n="calcDriverNote">بدون أي عمولة أو اقتطاع</small>
+                </div>
+                <span id="resDriver">15.00 د.م</span>
+              </div>
+            </div>
+
+            <!-- Visual Distribution Bar -->
+            <div class="dist-bar" aria-hidden="true">
+              <div id="barRest" class="dist-seg seg-rest" style="width: 56.7%"></div>
+              <div id="barDriver" class="dist-seg seg-driver" style="width: 33.3%"></div>
+              <div id="barComm" class="dist-seg seg-comm" style="width: 10%"></div>
+            </div>
+            <div class="dist-legend">
+              <span><i class="dot dot-rest"></i><span data-i18n="legRest">المطعم</span></span>
+              <span><i class="dot dot-driver"></i><span data-i18n="legDriver">السائق</span></span>
+              <span><i class="dot dot-comm"></i><span data-i18n="legComm">العمولة</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RAMADAN & WINTER SEASON SHOWCASE ==================== -->
+    <section class="section ramadan-section" id="ramadan">
+      <!-- Mosque Skyline Silhouette SVG -->
+      <svg class="mosque-skyline" viewBox="0 0 1440 210" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          d="M0 210V150h70v-22h22v22h40v-32c0-26 30-46 58-46s58 20 58 46v32h34v-78h14V44l6-18 6 18v28h14v78h48v-24h26v24h56c8-38 42-68 84-68s76 30 84 68h44v-40c0-18 16-32 34-32s34 14 34 32v40h54v-92h14V42l7-20 7 20v16h14v92h38v-36c0-24 26-44 54-44s54 20 54 44v36h44v-20h28v20h46c10-44 48-78 96-78s86 34 96 78h66v-64h14V58l6-18 6 18v28h14v64h76v60H0z"
+          fill="currentColor"
+        />
+      </svg>
+
+      <div class="container ramadan-grid">
+        <div class="ramadan-copy">
+          <div class="ramadan-badge">
+            <span aria-hidden="true">☾</span>
+            <span data-i18n="ramTag">رمضان والشتاء مع YALLA EAT</span>
+          </div>
+          <h2 class="section-title" data-i18n="ramTitle">تصميم شتوي دافئ وركن رمضاني إسلامي استثنائي</h2>
+          <p class="section-desc" data-i18n="ramDesc">
+            نجمع بين برودة الشتاء اللطيفة (تساقط ثلوج خفيف ووهج زجاجي ناعم من دجنبر إلى فبراير) وروحانية شهر رمضان المبارك (مسجد مضيء، فوانيس مغربية متأرجحة، هلال ونجوم، زليج، وسبحة إلكترونية تفاعلية).
+          </p>
+
+          <ul class="ram-list">
+            <li><span class="ram-dot">✦</span><span data-i18n="ramLi1">يُفعَّل ركن رمضان تلقائياً قبل دخول الشهر الكريم بليلة واحدة ويستمر أسبوعاً كاملاً بعد نهايته.</span></li>
+            <li><span class="ram-dot">✦</span><span data-i18n="ramLi2">يمكن للمطاعم تحديد «وجبة خاصة برمضان» لتظهر مباشرة في ركن الإفطار والسحور.</span></li>
+            <li><span class="ram-dot">✦</span><span data-i18n="ramLi3">طلب مسبق بمواعيد جاهزة (قبل المغرب بـ 30 دقيقة، وقت الأذان، بعد التراويح).</span></li>
+            <li><span class="ram-dot">✦</span><span data-i18n="ramLi4">تأثير الشتاء خفيف جداً على الأداء ولا يؤثر على سرعة التطبيق أو اللمس.</span></li>
+          </ul>
+        </div>
+
+        <!-- Interactive Tasbih / Misbaha Preview Card -->
+        <div class="tasbih-card">
+          <div class="tasbih-header">
+            <span class="tasbih-crescent" aria-hidden="true">☪</span>
+            <div>
+              <strong data-i18n="tasbihTitle">جرّب السبحة الإلكترونية الآن</strong>
+              <small data-i18n="tasbihSub">معاينة تفاعلية من ركن رمضان داخل التطبيق</small>
+            </div>
+          </div>
+
+          <div class="dhikr-pills" id="dhikrPills">
+            <button type="button" class="dhikr-pill is-active" data-dhikr="سبحان الله">سبحان الله</button>
+            <button type="button" class="dhikr-pill" data-dhikr="الحمد لله">الحمد لله</button>
+            <button type="button" class="dhikr-pill" data-dhikr="الله أكبر">الله أكبر</button>
+            <button type="button" class="dhikr-pill" data-dhikr="أستغفر الله">أستغفر الله</button>
+          </div>
+
+          <button type="button" id="tasbihTapBtn" class="tasbih-orb" aria-label="Count dhikr">
+            <span class="orb-ring" id="orbRing"></span>
+            <span class="orb-count" id="tasbihCount">0</span>
+            <span class="orb-meta" dir="ltr"><span id="tasbihCycle">0 / 33</span></span>
+            <span class="orb-dhikr" id="tasbihDhikr">سبحان الله</span>
+          </button>
+
+          <div class="tasbih-footer">
+            <span id="tasbihTotalLabel"><span data-i18n="tasbihTotal">المجموع:</span> <strong id="tasbihTotal">0</strong></span>
+            <button type="button" id="tasbihResetBtn" class="btn-link" data-i18n="tasbihReset">تصفير</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECURITY & ANTI-FRAUD ==================== -->
+    <section class="section" id="security">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="secTag">حماية حقيقية في قاعدة البيانات</span>
+          <h2 class="section-title" data-i18n="secTitle">أمان صارم يمنع التلاعب بالرصيد والعمولة والتسليم</h2>
+          <p class="section-desc" data-i18n="secDesc">
+            كل القواعد الحساسة مفروضة مباشرة على مستوى PostgreSQL وRLS ودوال SECURITY DEFINER وليس في واجهة التطبيق فقط.
+          </p>
+        </div>
+
+        <div class="sec-grid" id="secGrid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DOWNLOAD HUB ==================== -->
+    <section class="section download-section" id="download">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="dlTag">التحميل المباشر</span>
+          <h2 class="section-title" data-i18n="dlTitle">حمّل التطبيق المناسب لدورك</h2>
+          <p class="section-desc" data-i18n="dlDesc">
+            تطبيقان منفصلان بأداء عالٍ ومبنيان عبر GitHub Actions مع فحص تلقائي لمفاتيح الإنتاج.
+          </p>
+        </div>
+
+        <div class="download-grid">
+          <!-- Customer + Driver Card -->
+          <article class="dl-card dl-customer">
+            <div class="dl-badge" data-i18n="dlBadge1">للزبناء وعاملي التوصيل</div>
+            <div class="dl-icon" aria-hidden="true">🛵</div>
+            <h3 data-i18n="dlCard1Title">YALLA EAT</h3>
+            <p data-i18n="dlCard1Desc">
+              اطلب أشهى الوجبات، تتبّع طلبك مباشرة، استمتع بركن رمضان وأجواء الشتاء، أو اعمل كسائق واحتفظ بـ 100% من ثمن التوصيل.
+            </p>
+            <ul class="dl-highlights">
+              <li data-i18n="dlC1">✓ بحث ذكي متعدد اللهجات + رادار GPS</li>
+              <li data-i18n="dlC2">✓ رمز تسليم سري OTP + اعتراض وحماية</li>
+              <li data-i18n="dlC3">✓ حصرية قبول الطلبات للسائقين (Atomic Claim)</li>
+              <li data-i18n="dlC4">✓ عربي / دارجة مغربية / فرنسي</li>
+            </ul>
+            <div class="dl-actions">
+              <a id="cardCustomerDl" href="#" class="btn btn-primary btn-block">
+                <span data-i18n="dlBtnCustomer">تحميل APK — الزبون والسائق</span>
+              </a>
+              <small id="cardCustomerMeta">v2.5.0 • ≈ 34 MB • Android 8.0+</small>
+            </div>
+          </article>
+
+          <!-- Restaurant Partner Card -->
+          <article class="dl-card dl-partner">
+            <div class="dl-badge badge-gold" data-i18n="dlBadge2">لأصحاب المطاعم والمتاجر</div>
+            <div class="dl-icon" aria-hidden="true">🏪</div>
+            <h3 data-i18n="dlCard2Title">YALLA EAT Partner</h3>
+            <p data-i18n="dlCard2Desc">
+              أدر قائمة وجباتك بضغط تلقائي للصور، استقبل الطلبات بصوت تنبيه مخصص، وتابع محفظتك واقتطاعات 15% بشفافية كاملة.
+            </p>
+            <ul class="dl-highlights">
+              <li data-i18n="dlP1">✓ أسبوع مجاني لكل مطعم جديد بدون عمولة</li>
+              <li data-i18n="dlP2">✓ تعبئة رصيد عبر CIH Bank / QR ووصل إجباري</li>
+              <li data-i18n="dlP3">✓ كاتالوغ +80 وجبة + زر نفد + وجبات رمضان</li>
+              <li data-i18n="dlP4">✓ نظام دعوة الشركاء الحصري مع مكافحة التلاعب</li>
+            </ul>
+            <div class="dl-actions">
+              <a id="cardPartnerDl" href="#" class="btn btn-gold btn-block">
+                <span data-i18n="dlBtnPartner">تحميل APK — المطاعم الشريكة</span>
+              </a>
+              <small id="cardPartnerMeta">v2.5.0 • ≈ 31 MB • Android 8.0+</small>
+            </div>
+          </article>
+        </div>
+
+        <div class="dl-extra-bar">
+          <div class="dl-extra-copy">
+            <strong data-i18n="dlHelpTitle">هل تحتاج مساعدة في التثبيت أو رابط مباشر؟</strong>
+            <span data-i18n="dlHelpSub">فريق الدعم متاح بسرعة عبر واتساب لتأكيد التحويلات وإرسال أحدث نسخة APK.</span>
+          </div>
+          <div class="dl-extra-btns">
+            <a id="releasesPageBtn" href="#" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="dlReleasesBtn">
+              صفحة البناء / GitHub
+            </a>
+            <a id="whatsappSupportBtn" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp" data-i18n="dlWhatsappBtn">
+              واتساب الدعم: +212 623 422 858
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ (ROLE-SEPARATED) ==================== -->
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="faqTag">إجابات واضحة ومباشرة</span>
+          <h2 class="section-title" data-i18n="faqTitle">الأسئلة الشائعة حسب نوع الحساب</h2>
+          <p class="section-desc" data-i18n="faqDesc">
+            نفس مبدأ التطبيق: كل طرف يرى قوانينه وإجاباته الخاصة بوضوح دون خلط.
+          </p>
+        </div>
+
+        <div class="faq-tabs" role="tablist">
+          <button type="button" class="faq-tab is-active" data-faq-role="customer" data-i18n="faqCustomer">للزبون</button>
+          <button type="button" class="faq-tab" data-faq-role="partner" data-i18n="faqPartner">للمطعم الشريك</button>
+          <button type="button" class="faq-tab" data-faq-role="driver" data-i18n="faqDriver">لعامل التوصيل</button>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong class="f-logo">YALLA EAT</strong>
+        <p data-i18n="footerDesc">منصة مغربية لتوصيل الطعام — عدل وشفافية مع المطاعم والسائقين وتجربة شتوية ورمضانية دافئة للزبناء.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#features" data-i18n="navFeatures">المميزات</a>
+        <a href="#screenshots" data-i18n="navScreens">لقطات التطبيق</a>
+        <a href="#calculator" data-i18n="navCalc">حاسبة الأرباح</a>
+        <a href="#ramadan" data-i18n="navRamadan">ركن رمضان</a>
+        <a href="#download" data-i18n="navDownload">تحميل التطبيق</a>
+      </div>
+
+      <div class="footer-meta">
+        <a id="footerWhatsapp" href="#" target="_blank" rel="noopener">+212 623 422 858</a>
+        <span>•</span>
+        <a id="footerGithub" href="#" target="_blank" rel="noopener">GitHub</a>
+        <span>•</span>
+        <span data-i18n="footerCopy">© 2026 YALLA EAT — جميع الحقوق محفوظة</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Download Bar -->
+  <div class="sticky-mobile-dl" id="stickyMobileDl">
+    <span data-i18n="stickyText">حمّل YALLA EAT الآن</span>
+    <a href="#download" class="btn btn-sm btn-primary" data-i18n="stickyBtn">تحميل APK</a>
+  </div>
+
+  <!-- Lightbox Modal for Real App Screenshots -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-dialog">
+      <button type="button" class="lb-close" id="lbClose" aria-label="Close">×</button>
+      <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+      <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
+
+      <div class="lb-content">
+        <div class="lb-phone">
+          <img id="lbImage" src="" alt="" />
+        </div>
+        <div class="lb-caption">
+          <span class="lb-badge" id="lbBadge"></span>
+          <h3 id="lbTitle"></h3>
+          <p id="lbDesc"></p>
+          <small id="lbCounter" dir="ltr"></small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
