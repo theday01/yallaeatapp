@@ -110,7 +110,6 @@
       .map(
         (item) => `
       <article class="feat-card">
-        <div class="feat-ico" aria-hidden="true">${item.ico}</div>
         <h3>${escapeHtml(item.title)}</h3>
         <p>${escapeHtml(item.desc)}</p>
       </article>`
@@ -137,6 +136,7 @@
     const host = document.getElementById("screensGrid");
     if (!host) return;
     const all = t().screens || [];
+    host.classList.toggle("is-filtered", currentShotFilter !== "all");
     host.innerHTML = all
       .map((s, idx) => {
         if (currentShotFilter !== "all" && s.role !== currentShotFilter) return "";
@@ -146,9 +146,10 @@
             <img src="assets/screens/${s.file}" alt="${escapeHtml(s.title)}" loading="lazy" />
             <span class="screen-zoom" aria-hidden="true">⤢</span>
           </div>
-          <span class="screen-role-badge">${escapeHtml(s.badge)}</span>
-          <h3>${escapeHtml(s.title)}</h3>
-          <p>${escapeHtml(s.desc)}</p>
+          <div class="screen-meta">
+            <span class="screen-role-badge">${escapeHtml(s.badge)}</span>
+            <h3>${escapeHtml(s.title)}</h3>
+          </div>
         </article>`;
       })
       .join("");
